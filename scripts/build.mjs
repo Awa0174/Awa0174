@@ -185,6 +185,13 @@ const cards = {
     alt: 'Editor showing green northern lights made of particles',
     cta: 'Open live demo ↗',
   },
+  ayame: {
+    status: ['live', 'Live demo'], meta: 'Web · 3D animation', title: 'Ayame',
+    lead: 'A procedurally modelled iris made of light that blooms to a song. The lyrics circle the flower, particles react to the bass, and you can rotate, zoom and send a pulse through it.',
+    tags: ['TypeScript', 'Three.js', 'WebGL2', 'GLSL'], img: 'ayame-iris-1200.webp',
+    alt: 'A glowing violet iris on black, surrounded by thin streams of light particles',
+    cta: 'Open live demo ↗',
+  },
   medlab: {
     status: ['wip', 'In progress'], meta: 'Learning platform · 3 labs', title: 'MedLab Studio',
     lead: 'Medical technology you can play with: add noise to a synthetic ECG and filter it clean again, measure your reaction time or compare two device interfaces.',
@@ -402,7 +409,7 @@ ${b.svg}
 const stack = [
   { icons: ['typescript', 'react'], name: 'TypeScript & React', use: 'Particle Playground, MedLab Studio, Jarvis' },
   { icons: ['lua'], name: 'Lua', use: 'Jack’s Last Show, TimeTales, Ward Zero' },
-  { icons: ['webgl'], name: 'WebGL2 & GLSL', use: 'Rendering and simulation in Particle Playground' },
+  { icons: ['webgl'], name: 'WebGL2 & GLSL', use: 'Particle Playground and the Ayame iris' },
   { icons: ['python', 'fastapi'], name: 'Python & FastAPI', use: 'MedLab Studio, Kronosis, Beyond Frame Control' },
   { icons: ['nodedotjs'], name: 'Node.js', use: 'Bridge in Jarvis' },
   { icons: ['vitest', 'pytest'], name: 'Vitest, pytest, Playwright', use: 'Tests in Particle Playground and MedLab Studio' },
@@ -537,6 +544,7 @@ write('banner', banner());
 write('typing', typing());
 for (const [id, spec] of Object.entries(buttons)) write(`btn-${id}`, button(spec));
 write('card-particle', featuredCard(cards.particle));
+write('card-ayame', featuredCard(cards.ayame));
 for (const row of [['medlab', 'jarvis'], ['jack', 'timetales'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
   const height = Math.max(...row.map((id) => smallCard(cards[id]).height));
   for (const id of row) write(`card-${id}`, smallCard(cards[id], height).svg);
