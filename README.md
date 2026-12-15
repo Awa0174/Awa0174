@@ -41,6 +41,12 @@ I’m a student and build my own software alongside university. What my projects
   <a href="https://github.com/Awa0174/ayame"><img src="assets/btn-github.svg" alt="Ayame source code"></a>
 </p>
 
+<a href="https://github.com/Awa0174/argos"><img src="assets/card-argos.svg" width="100%" alt="Argos – learning project, trading AI on a demo account only, 61 tests. My step-by-step trading AI: a first backtest, a risk layer that checks every order, a validation suite that tries to prove a strategy was just luck, and paper trading on a MetaTrader 5 demo account. What worked: a risk layer with 10 safeguards, validation that rejects random prices in 6 of 7 checks, and 61 green tests. Still building: gold signals into paper trading, the first run on a real MT5 terminal, a decay check and session analysis. What didn’t work: order flow and spot-futures basis need data I don’t have, true VWAP needs minute data, and the spread lock never fires in daily backtests."></a>
+
+<p align="center">
+  <a href="https://github.com/Awa0174/argos"><img src="assets/btn-github.svg" alt="Argos source code"></a>
+</p>
+
 <p align="center">
   <a href="https://github.com/Awa0174/MedLab-Studio"><img src="assets/card-medlab.svg" width="49%" alt="MedLab Studio – in progress. Medical technology you can play with: add noise to a synthetic ECG and filter it clean again, measure your reaction time or compare two device interfaces."></a>
   <a href="https://github.com/adewaskar/jarvis/compare/main...Awa0174:jarvis:feat/windows-setup"><img src="assets/card-jarvis.svg" width="49%" alt="Jarvis – fork. A voice assistant by Aditya Dewaskar that I’m extending into a German-speaking helper for everyday Windows tasks."></a>
@@ -67,7 +73,7 @@ I’m a student and build my own software alongside university. What my projects
 
 ## What I work with
 
-<img src="assets/stack.svg" width="100%" alt="TypeScript and React in Particle Playground, MedLab Studio and Jarvis. Lua in Jack’s Last Show, TimeTales and Ward Zero. WebGL2 and GLSL in Particle Playground and Ayame. Python and FastAPI in MedLab Studio, Kronosis and Beyond Frame Control. Node.js in Jarvis. Vitest, pytest and Playwright for tests. Vite and Tailwind CSS. HTML and CSS for my website. Unreal Engine and Blender for the Ward Zero pipeline. Discord bots and SQLite in Beyond Frame Control and Naruto RP.">
+<img src="assets/stack.svg" width="100%" alt="TypeScript and React in Particle Playground, MedLab Studio and Jarvis. Lua in Jack’s Last Show, TimeTales and Ward Zero. WebGL2 and GLSL in Particle Playground and Ayame. Python and FastAPI in MedLab Studio, Kronosis, Argos and Beyond Frame Control. Node.js in Jarvis. Vitest, pytest and Playwright for tests. Vite and Tailwind CSS. HTML and CSS for my website. Unreal Engine and Blender for the Ward Zero pipeline. Discord bots and SQLite in Beyond Frame Control and Naruto RP.">
 
 ## On GitHub
 

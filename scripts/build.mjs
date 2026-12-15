@@ -403,6 +403,111 @@ ${b.svg}
 }
 
 /* ======================================================================
+   Argos: ausführliche Projektkarte mit Erfolgen, Baustellen und Fehlschlägen
+   ====================================================================== */
+
+const argos = {
+  status: ['wip', 'Learning project'], meta: 'Trading AI · demo account only · 61 tests', title: 'Argos',
+  lead: 'My step-by-step trading AI: a first backtest, then a risk layer that checks every order, a validation suite that tries to prove a strategy was just luck, and paper trading on a MetaTrader 5 demo account. Real-money accounts are refused.',
+  tags: ['Python', 'pandas', 'NumPy', 'MetaTrader 5', 'unittest'],
+  columns: [
+    {
+      kind: 'ok', heading: 'What worked',
+      items: [
+        ['Risk layer before every order', '10 safeguards: 1 % risk per trade, daily loss lock, drawdown guard, news pause and a kill switch.'],
+        ['Validation that catches luck', 'Walk-forward, Monte Carlo, Deflated Sharpe and a random-timing test. On random prices the strategy fails 6 of 7 checks – as it should.'],
+        ['61 tests, all green', 'They run offline, with a mocked MetaTrader 5 that proves a real-money account gets refused.'],
+      ],
+    },
+    {
+      kind: 'wip', heading: 'Still building',
+      items: [
+        ['Gold signals into paper trading', '7 gold signals already run through validation, but not yet through the risk layer and onto the demo account.'],
+        ['First run on a real MT5 terminal', 'So far paper trading is only tested against a mock. The first real run starts as a dry run.'],
+        ['Decay check', 'Needs 60 days of demo account history before it can tell whether an edge is fading.'],
+        ['Asian vs European session', 'Needs hourly data from MT5. With daily data it can only split night and US hours.'],
+      ],
+    },
+    {
+      kind: 'no', heading: 'What didn’t work',
+      items: [
+        ['Order flow', 'Needs paid CME tick data, so I dropped it for now.'],
+        ['Spot-futures basis', 'Free data closes at different times, so the measurement error is bigger than the basis itself.'],
+        ['True VWAP', 'Needs minute data. A 20-day VWAP from daily bars stands in for it.'],
+        ['Spread lock in backtests', 'Daily data has no real spreads, so this safeguard never fires in a backtest.'],
+      ],
+    },
+  ],
+  cta: 'View code on GitHub →',
+};
+
+/** Kreis-Marker je Spalte; die Arten unterscheiden sich in der Form, nicht nur in der Farbe. */
+function marker(kind, cx, cy, rad) {
+  let svg = `<circle cx="${r(cx)}" cy="${r(cy)}" r="${rad}" fill="${kind === 'ok' ? t.hl : t.card}" stroke="${t.frame}" stroke-width="1.75"/>`;
+  const k = rad * 0.45;
+  if (kind === 'ok') {
+    svg += `<polyline points="${r(cx - k)},${r(cy)} ${r(cx - k * 0.2)},${r(cy + k * 0.75)} ${r(cx + k)},${r(cy - k * 0.7)}" fill="none" stroke="${t.onHl}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (kind === 'wip') {
+    svg += `<path d="M${r(cx)} ${r(cy - rad)} A${rad} ${rad} 0 0 0 ${r(cx)} ${r(cy + rad)} Z" fill="${t.frame}"/>`;
+  } else {
+    svg += `<path d="M${r(cx - k)} ${r(cy - k)} L${r(cx + k)} ${r(cy + k)} M${r(cx + k)} ${r(cy - k)} L${r(cx - k)} ${r(cy + k)}" stroke="${t.text}" stroke-width="2.25" stroke-linecap="round"/>`;
+  }
+  return svg;
+}
+
+function argosPanel(c) {
+  const W = 1200, X = 2, Y = 2, PW = 1188, S = 8, pad = 40;
+  const iw = PW - pad * 2;
+  let body = '';
+  // Kopf: Status, Titel, Text, Tags
+  const st = status(c.status[0], c.status[1], X + pad, Y + pad);
+  let head = st.svg + text(X + pad + st.w + 12, Y + pad + 19, c.meta, { size: 16, fill: t.muted });
+  const titleY = Y + pad + 26 + 20 + 44 * 0.9;
+  head += text(X + pad, titleY, c.title, { weight: 700, size: 44, fill: t.text });
+  const leadLines = wrap(c.lead, iw, { size: 20 });
+  const leadY = titleY + 40;
+  head += leadLines.map((l, i) => text(X + pad, leadY + i * 29, l, { size: 20, fill: t.soft })).join('');
+  const tagsY = leadY + (leadLines.length - 1) * 29 + 22;
+  head += tagRow(c.tags, X + pad, tagsY);
+
+  // Drei Spalten, gemeinsame Höhe
+  const colsY = tagsY + 28 + 32, gap = 20, colW = (iw - gap * 2) / 3, cp = 22, tw = colW - cp * 2;
+  const laid = c.columns.map((col) => {
+    let y = 62, svg = '';
+    col.items.forEach(([title, desc], i) => {
+      if (i > 0) { svg += `<line x1="0" x2="${r(tw)}" y1="${y - 16}" y2="${y - 16}" stroke="${t.line}"/>`; }
+      const tl = wrap(title, tw, { size: 17, weight: 700 });
+      tl.forEach((l, j) => { svg += text(0, y + 4 + j * 22, l, { size: 17, weight: 700, fill: t.text }); });
+      y += 4 + (tl.length - 1) * 22 + 24;
+      const dl = wrap(desc, tw, { size: 15 });
+      dl.forEach((l, j) => { svg += text(0, y + j * 21, l, { size: 15, fill: t.soft }); });
+      y += (dl.length - 1) * 21 + 40;
+    });
+    return { svg, h: y - 12 };
+  });
+  const colH = Math.max(...laid.map((l) => l.h)) + cp + 6;
+  let cols = '';
+  c.columns.forEach((col, i) => {
+    const x = X + pad + i * (colW + gap);
+    cols += panel(x, colsY, colW, colH, { radius: 12, shadow: 4, fill: col.kind === 'ok' ? t.card2 : t.card });
+    cols += marker(col.kind, x + cp + 12, colsY + 32, 12);
+    cols += text(x + cp + 34, colsY + 39, col.heading, { weight: 700, size: 21, fill: t.text });
+    cols += `<line x1="${r(x)}" x2="${r(x + colW)}" y1="${colsY + 58}" y2="${colsY + 58}" stroke="${t.frame}" stroke-width="1.5"/>`;
+    cols += `<g transform="translate(${r(x + cp)} ${colsY + 34})">${laid[i].svg}</g>`;
+  });
+  const ctaY = colsY + colH + 44;
+  const PH = ctaY - Y + pad - 8;
+  body += panel(X, Y, PW, PH, { radius: 18, shadow: S, stroke: 2 });
+  body += `<g clip-path="url(#frame)"><rect x="${X}" y="${Y}" width="${PW}" height="${colsY - 24 - Y}" fill="url(#dots)" opacity=".55"/></g>`;
+  body += head + cols;
+  body += text(X + pad, ctaY, c.cta, { weight: 600, size: 18, fill: t.accent });
+  const defs = `<clipPath id="frame"><rect x="${X}" y="${Y}" width="${PW}" height="${PH}" rx="18"/></clipPath>${dotsPattern}`;
+  const desc = `${c.status[1]} · ${c.meta}. ${c.lead} `
+    + c.columns.map((col) => `${col.heading}: ${col.items.map(([a, b]) => `${a} – ${b}`).join(' ')}`).join(' ');
+  return doc(W, PH + S + 4, { title: c.title, desc, defs }, body);
+}
+
+/* ======================================================================
    Stack: Werkzeug und wo es steckt – statt einer Icon-Wand
    ====================================================================== */
 
@@ -410,7 +515,7 @@ const stack = [
   { icons: ['typescript', 'react'], name: 'TypeScript & React', use: 'Particle Playground, MedLab Studio, Jarvis' },
   { icons: ['lua'], name: 'Lua', use: 'Jack’s Last Show, TimeTales, Ward Zero' },
   { icons: ['webgl'], name: 'WebGL2 & GLSL', use: 'Particle Playground and the Ayame iris' },
-  { icons: ['python', 'fastapi'], name: 'Python & FastAPI', use: 'MedLab Studio, Kronosis, Beyond Frame Control' },
+  { icons: ['python', 'fastapi'], name: 'Python & FastAPI', use: 'MedLab Studio, Kronosis, Argos, Beyond Frame Control' },
   { icons: ['nodedotjs'], name: 'Node.js', use: 'Bridge in Jarvis' },
   { icons: ['vitest', 'pytest'], name: 'Vitest, pytest, Playwright', use: 'Tests in Particle Playground and MedLab Studio' },
   { icons: ['vite', 'tailwindcss'], name: 'Vite & Tailwind CSS', use: 'Vite in both web apps, Tailwind in MedLab Studio' },
@@ -545,6 +650,7 @@ write('typing', typing());
 for (const [id, spec] of Object.entries(buttons)) write(`btn-${id}`, button(spec));
 write('card-particle', featuredCard(cards.particle));
 write('card-ayame', featuredCard(cards.ayame));
+write('card-argos', argosPanel(argos));
 for (const row of [['medlab', 'jarvis'], ['jack', 'timetales'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
   const height = Math.max(...row.map((id) => smallCard(cards[id]).height));
   for (const id of row) write(`card-${id}`, smallCard(cards[id], height).svg);
