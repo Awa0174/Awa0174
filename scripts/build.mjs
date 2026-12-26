@@ -100,6 +100,8 @@ ${text(tx, urlY, 'awa0174.github.io ↗', { font: 'mono', size: 19, fill: t.acce
    ====================================================================== */
 
 const phrases = [
+  'builds an aim trainer in Rust',
+  'teaches a voice assistant to run offline',
   'builds a particle engine for the browser',
   'writes Lua game modes for nanos world',
   'makes addons for Garry’s Mod',
@@ -197,11 +199,6 @@ const cards = {
     lead: 'Medical technology you can play with: add noise to a synthetic ECG and filter it clean again, measure your reaction time or compare two device interfaces.',
     tags: ['TypeScript', 'Python', 'FastAPI'], img: 'medlab-ecg-640.webp', cta: 'View code →',
   },
-  jarvis: {
-    status: ['fork', 'Fork'], meta: 'Voice assistant · 26 commits', title: 'Jarvis',
-    lead: 'A voice assistant by Aditya Dewaskar that I’m extending into a German-speaking helper for everyday Windows tasks – with local speech recognition and a confirmation before every change.',
-    tags: ['TypeScript', 'Node.js', 'whisper.cpp'], img: 'jarvis-boot-640.webp', cta: 'My changes ↗',
-  },
   jack: {
     status: ['jam', '1st place'], meta: 'Halloween Game Jam 2026 · nanos world', title: 'Jack’s Last Show',
     lead: 'Our winning entry for the nanos world Halloween Game Jam 2026: a party game mode for up to 12 players in a circus tent around Jack in the Box. Events and cards decide who’s left standing.',
@@ -262,6 +259,38 @@ const cards = {
         ['Demo', 'Staggered limit orders on MT5 demo'],
       ],
     },
+  },
+  yosamu: {
+    status: ['private', 'Private'], meta: 'Desktop app · v1.2', title: 'YOSAMU',
+    lead: 'An aim trainer for tactical shooters with a coach that runs fully offline: a skill radar from eight standardized tests, a 30-day plan, and an error analysis that replays the moment you missed in slow motion.',
+    tags: ['Rust', 'Bevy', 'SQLite'], img: 'yosamu-1200.webp',
+    cta: 'Private repo · ask me on Discord',
+  },
+  kira: {
+    status: ['private', 'Private'], meta: 'Voice assistant · Windows', title: 'Kira',
+    lead: 'My German voice assistant that runs entirely on my own PC: a local language model, local speech recognition and her own voice. Say “Kira” and she listens, answers and opens programs and games. The successor to my Jarvis fork.',
+    tags: ['Rust', 'Tauri', 'Ollama', 'whisper.cpp'], img: 'kira-chat-800.webp',
+    cta: 'Private repo · ask me on Discord',
+  },
+  valorant: {
+    status: ['wip', 'In progress'], meta: 'Desktop tool · first version', title: 'Valorant Coach',
+    lead: 'Records a VALORANT replay through OBS, finds my kills and deaths by reading the markers on the replay timeline and cuts a clip for each one, with an AI comment per scene. It never clicks inside the game.',
+    tags: ['Python', 'OpenCV', 'OBS', 'FFmpeg'], cta: 'View code →',
+    example: {
+      kicker: 'How it works', code: 'coach', title: 'From replay to report',
+      steps: [
+        ['Record', 'OBS captures the replay'],
+        ['Read', 'Kill and death markers on the timeline'],
+        ['Cut', 'One clip per moment with FFmpeg'],
+        ['Report', 'Scenes and comments in the browser'],
+      ],
+    },
+  },
+  fisch: {
+    status: ['private', 'Private'], meta: 'Website · local prototype', title: 'Website for a fish deli',
+    lead: 'A website for a fish deli that sells at weekly markets: market dates with cancellations, the product range, and daily prices the owner publishes for every stall at once. Built on a real MySQL database with roles, so the owner only sees prices.',
+    tags: ['Next.js', 'TypeScript', 'MySQL', 'Tailwind'], img: 'fisch-admin-800.webp',
+    cta: 'Private repo · ask me on Discord',
   },
   bfc: {
     status: ['private', 'Private'], meta: 'Discord bot · v0.1', title: 'Beyond Frame Control',
@@ -512,16 +541,18 @@ function argosPanel(c) {
    ====================================================================== */
 
 const stack = [
+  { icons: ['rust', 'tauri'], name: 'Rust, Bevy & Tauri', use: 'YOSAMU (Bevy) and Kira (Tauri)' },
   { icons: ['typescript', 'react'], name: 'TypeScript & React', use: 'Particle Playground, MedLab Studio, Jarvis' },
   { icons: ['lua'], name: 'Lua', use: 'Jack’s Last Show, TimeTales, Ward Zero' },
   { icons: ['webgl'], name: 'WebGL2 & GLSL', use: 'Particle Playground and the Ayame iris' },
-  { icons: ['python', 'fastapi'], name: 'Python & FastAPI', use: 'MedLab Studio, Kronosis, Argos, Beyond Frame Control' },
+  { icons: ['python', 'fastapi'], name: 'Python & FastAPI', use: 'MedLab Studio, Argos, Kronosis, Valorant Coach' },
   { icons: ['nodedotjs'], name: 'Node.js', use: 'Bridge in Jarvis' },
   { icons: ['vitest', 'pytest'], name: 'Vitest, pytest, Playwright', use: 'Tests in Particle Playground and MedLab Studio' },
   { icons: ['vite', 'tailwindcss'], name: 'Vite & Tailwind CSS', use: 'Vite in both web apps, Tailwind in MedLab Studio' },
+  { icons: ['nextdotjs', 'mysql'], name: 'Next.js & MySQL', use: 'Website for a fish deli, with roles and daily prices' },
   { icons: ['html5', 'css'], name: 'HTML & CSS', use: 'my website – no framework' },
   { icons: ['unrealengine'], name: 'Unreal Engine & Blender', use: 'Asset and animation pipeline for Ward Zero' },
-  { icons: ['discord', 'sqlite'], name: 'Discord bots & SQLite', use: 'Beyond Frame Control, Naruto RP characters' },
+  { icons: ['discord', 'sqlite'], name: 'Discord bots & SQLite', use: 'Beyond Frame Control, YOSAMU and Kira’s memory' },
 ];
 
 function stackPanel() {
@@ -651,7 +682,8 @@ for (const [id, spec] of Object.entries(buttons)) write(`btn-${id}`, button(spec
 write('card-particle', featuredCard(cards.particle));
 write('card-ayame', featuredCard(cards.ayame));
 write('card-argos', argosPanel(argos));
-for (const row of [['medlab', 'jarvis'], ['jack', 'timetales'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
+write('card-yosamu', featuredCard(cards.yosamu));
+for (const row of [['medlab', 'valorant'], ['jack', 'timetales'], ['kira', 'fisch'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
   const height = Math.max(...row.map((id) => smallCard(cards[id]).height));
   for (const id of row) write(`card-${id}`, smallCard(cards[id], height).svg);
 }
