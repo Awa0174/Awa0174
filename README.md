@@ -63,9 +63,11 @@ I’m a student and build my own software alongside university. What my projects
 
 <img src="assets/card-yosamu.svg" width="100%" alt="YOSAMU – private, desktop app v1.2. An aim trainer for tactical shooters with a coach that runs fully offline: a skill radar from eight standardized tests, a 30-day plan, and an error analysis that replays the moment you missed in slow motion.">
 
+<img src="assets/card-kira.svg" width="100%" alt="Kira – private voice assistant for Windows. A German voice assistant that runs entirely on my own PC with a local language model, local speech recognition and her own voice. She listens for her name, answers and opens programs and games. The picture shows her window: a glowing core of light in orange and violet rings, with panels for what she built recently, her voice and what she is doing.">
+
 <p align="center">
-  <img src="assets/card-kira.svg" width="49%" alt="Kira – private voice assistant for Windows. A German voice assistant that runs entirely on my own PC with a local language model, local speech recognition and her own voice. She listens for her name, answers and opens programs and games.">
   <img src="assets/card-fisch.svg" width="49%" alt="Website for a fish deli – private, local prototype. Market dates with cancellations, the product range and daily prices the owner publishes for every stall at once, on a MySQL database with roles.">
+  <img src="assets/card-kiraos.svg" width="49%" alt="Kira OS – planned, early stage. An operating system with Kira built in. She becomes part of the system itself, and the goal is to give her full access to files, programs and settings, all controlled by voice.">
 </p>
 
 <p align="center">
