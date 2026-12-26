@@ -1,7 +1,7 @@
 <a href="https://awa0174.github.io/"><img src="assets/banner.svg" width="100%" alt="Hi, I’m Awa. Web development, simulations and modding – websites, my own software projects and game modes, interactive whenever possible."></a>
 
 <p align="center">
-  <img src="assets/typing.svg" width="100%" alt="Awa builds a particle engine for the browser, writes Lua game modes for nanos world, makes addons for Garry’s Mod, builds a Tokyo Ghoul server for nanos world, tests trading ideas on a demo account, turns medical tech into hands-on labs and builds websites without a framework.">
+  <img src="assets/typing.svg" width="100%" alt="Awa builds an aim trainer in Rust, teaches a voice assistant to run offline, builds a particle engine for the browser, writes Lua game modes for nanos world, makes addons for Garry’s Mod, builds a Tokyo Ghoul server for nanos world, tests trading ideas on a demo account, turns medical tech into hands-on labs and builds websites without a framework.">
 </p>
 
 <p align="center">
@@ -15,10 +15,10 @@
 
 I’m a student and build my own software alongside university. What my projects have in common: you can watch them work and step in yourself – particles you can rewind, an ECG you can disturb and filter clean again, or a game night with twelve people gathered around a box.
 
-- **Recently** – built Ayame, a 3D iris of light that blooms to a song, and won 1st place at the nanos world Halloween Game Jam 2026 with Jack’s Last Show
-- **Right now** – Ward Zero, a Tokyo Ghoul roleplay server for nanos world, with its own Discord control center and animation pipeline
-- **Up next** – new labs for MedLab Studio: wearable sensor data and drug levels
-- **On the side** – Lua game modes and addons for Garry’s Mod and nanos world, and a trading AI that only ever runs on a demo account
+- **Right now** – YOSAMU, an aim trainer in Rust with a coach that runs fully offline, and Kira, a German voice assistant that runs entirely on my PC
+- **Recently** – won 1st place at the nanos world Halloween Game Jam 2026 with Jack’s Last Show, built Ayame, a 3D iris of light that blooms to a song, and a website with daily prices for a fish deli
+- **Also building** – Ward Zero, a Tokyo Ghoul roleplay server for nanos world, with its own Discord control center and animation pipeline
+- **On the side** – Lua game modes and addons, a trading AI that only ever runs on a demo account, and a coach that cuts my VALORANT replays into clips
 - **How I work** – tests for the core logic, commits that explain why, limits shown right in the UI
 
 ## Awards
@@ -49,7 +49,7 @@ I’m a student and build my own software alongside university. What my projects
 
 <p align="center">
   <a href="https://github.com/Awa0174/MedLab-Studio"><img src="assets/card-medlab.svg" width="49%" alt="MedLab Studio – in progress. Medical technology you can play with: add noise to a synthetic ECG and filter it clean again, measure your reaction time or compare two device interfaces."></a>
-  <a href="https://github.com/adewaskar/jarvis/compare/main...Awa0174:jarvis:feat/windows-setup"><img src="assets/card-jarvis.svg" width="49%" alt="Jarvis – fork. A voice assistant by Aditya Dewaskar that I’m extending into a German-speaking helper for everyday Windows tasks."></a>
+  <a href="https://github.com/Awa0174/Valorant-Ai-Coach"><img src="assets/card-valorant.svg" width="49%" alt="Valorant Coach – in progress, desktop tool. Records a VALORANT replay through OBS, finds kills and deaths from the markers on the replay timeline and cuts a clip for each one, with an AI comment per scene. It never clicks inside the game."></a>
 </p>
 
 <p align="center">
@@ -60,6 +60,13 @@ I’m a student and build my own software alongside university. What my projects
 ## Currently building
 
 <sub>These repositories are private, so the cards show what’s inside instead of linking to the code. Curious? Ask me on Discord.</sub>
+
+<img src="assets/card-yosamu.svg" width="100%" alt="YOSAMU – private, desktop app v1.2. An aim trainer for tactical shooters with a coach that runs fully offline: a skill radar from eight standardized tests, a 30-day plan, and an error analysis that replays the moment you missed in slow motion.">
+
+<p align="center">
+  <img src="assets/card-kira.svg" width="49%" alt="Kira – private voice assistant for Windows. A German voice assistant that runs entirely on my own PC with a local language model, local speech recognition and her own voice. She listens for her name, answers and opens programs and games.">
+  <img src="assets/card-fisch.svg" width="49%" alt="Website for a fish deli – private, local prototype. Market dates with cancellations, the product range and daily prices the owner publishes for every stall at once, on a MySQL database with roles.">
+</p>
 
 <p align="center">
   <img src="assets/card-wardzero.svg" width="49%" alt="Ward Zero – private, nanos world, early prototype. An open-world RPG and roleplay server inspired by Tokyo Ghoul, with server code, a district generator, combat prototypes and a character pipeline.">
@@ -73,7 +80,7 @@ I’m a student and build my own software alongside university. What my projects
 
 ## What I work with
 
-<img src="assets/stack.svg" width="100%" alt="TypeScript and React in Particle Playground, MedLab Studio and Jarvis. Lua in Jack’s Last Show, TimeTales and Ward Zero. WebGL2 and GLSL in Particle Playground and Ayame. Python and FastAPI in MedLab Studio, Kronosis, Argos and Beyond Frame Control. Node.js in Jarvis. Vitest, pytest and Playwright for tests. Vite and Tailwind CSS. HTML and CSS for my website. Unreal Engine and Blender for the Ward Zero pipeline. Discord bots and SQLite in Beyond Frame Control and Naruto RP.">
+<img src="assets/stack.svg" width="100%" alt="Rust with Bevy in YOSAMU and Tauri in Kira. TypeScript and React in Particle Playground, MedLab Studio and Jarvis. Lua in Jack’s Last Show, TimeTales and Ward Zero. WebGL2 and GLSL in Particle Playground and Ayame. Python and FastAPI in MedLab Studio, Argos, Kronosis and the Valorant Coach. Node.js in Jarvis. Vitest, pytest and Playwright for tests. Vite and Tailwind CSS. Next.js and MySQL in the fish deli website. HTML and CSS for my website. Unreal Engine and Blender for the Ward Zero pipeline. Discord bots and SQLite in Beyond Frame Control, YOSAMU and Kira’s memory.">
 
 ## On GitHub
 
