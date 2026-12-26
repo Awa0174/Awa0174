@@ -269,8 +269,22 @@ const cards = {
   kira: {
     status: ['private', 'Private'], meta: 'Voice assistant · Windows', title: 'Kira',
     lead: 'My German voice assistant that runs entirely on my own PC: a local language model, local speech recognition and her own voice. Say “Kira” and she listens, answers and opens programs and games. The successor to my Jarvis fork.',
-    tags: ['Rust', 'Tauri', 'Ollama', 'whisper.cpp'], img: 'kira-chat-800.webp',
+    tags: ['Rust', 'Tauri', 'Ollama', 'whisper.cpp'], img: 'kira-kern-1200.webp',
     cta: 'Private repo · ask me on Discord',
+  },
+  kiraos: {
+    status: ['wip', 'Planned'], meta: 'Operating system · early stage', title: 'Kira OS',
+    lead: 'An operating system with Kira built in. Instead of an app on top of Windows, she becomes part of the system itself, and the goal is to give her full access to it: files, programs and settings, all controlled by voice.',
+    tags: ['Kira', 'Local AI', 'Voice control'], cta: 'Private repo · ask me on Discord',
+    example: {
+      kicker: 'The plan', code: 'kira-os', title: 'Kira as part of the system',
+      steps: [
+        ['Today', 'Kira runs as an app on Windows'],
+        ['Next', 'Kira starts together with the system'],
+        ['Goal', 'Full access to files, programs, settings'],
+        ['Always', 'Everything stays on my own machine'],
+      ],
+    },
   },
   valorant: {
     status: ['wip', 'In progress'], meta: 'Desktop tool · first version', title: 'Valorant Coach',
@@ -683,7 +697,8 @@ write('card-particle', featuredCard(cards.particle));
 write('card-ayame', featuredCard(cards.ayame));
 write('card-argos', argosPanel(argos));
 write('card-yosamu', featuredCard(cards.yosamu));
-for (const row of [['medlab', 'valorant'], ['jack', 'timetales'], ['kira', 'fisch'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
+write('card-kira', featuredCard(cards.kira));
+for (const row of [['medlab', 'valorant'], ['jack', 'timetales'], ['fisch', 'kiraos'], ['wardzero', 'jutsu'], ['kronosis', 'bfc']]) {
   const height = Math.max(...row.map((id) => smallCard(cards[id]).height));
   for (const id of row) write(`card-${id}`, smallCard(cards[id], height).svg);
 }
